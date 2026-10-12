@@ -215,7 +215,7 @@ Content card with header, body, and footer:
 ```
 
 `ct-card__body` clamps its content track, as every grid content slot does (`ct-modal__body`,
-`ct-drawer__body`, `ct-field`, `ct-alert`, `ct-confirmation`). Content wider than the card wraps,
+`ct-drawer__body`, `ct-field`, `ct-alert`, `ct-confirmation`, `ct-tabs`). Content wider than the card wraps,
 truncates, or scrolls inside its own scroll container — `ct-table-wrap` for tables — instead of
 stretching the card past the width it was given.
 

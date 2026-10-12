@@ -7,8 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.3.2] - 2026-10-12
+
 ### Fixed
 
+- `ct-tabs` clamps its content track like every other grid content slot since 2.3.1. Its `auto`
+  column grew to the widest panel's max-content size, so a table or other wide content in a tab
+  panel stretched the whole tab set — list and panel — past the width it was given; on a phone the
+  surrounding card clipped it. Content now wraps or scrolls inside the panel. `ct-tabs--vertical`
+  clamps its panel column the same way. The Content Slot Containment story covers tabs: on the
+  previous CSS the panel track measured 426.4px inside a 320px slot.
+- Table cell modifiers align their column again. `.ct-table th, .ct-table td` set
+  `text-align: start` with a higher specificity than `ct-table__cell--numeric`, `--actions` and
+  `--checkbox`, so numbers and row actions stayed left-aligned and checkboxes uncentred. The
+  modifiers are now scoped to `.ct-table`; the new Card & Table "Cell types" story checks the
+  computed alignment.
 - `publish.sh` asks for a one-time password whenever npm demands one. It assumed that an
   `NPM_TOKEN` in the environment made 2FA unnecessary, which only holds for automation tokens —
   with any other credential the publish stopped at `EOTP` and the script had no way to recover,

@@ -115,17 +115,19 @@ th[aria-sort='descending'] .ct-table__sort-indicator::before {
   justify-content: flex-end;
 }
 
-.ct-table__cell--checkbox {
+/* Cell modifiers are scoped to the table so they outrank the base
+   `.ct-table th/td` alignment; unscoped, `text-align: start` always won. */
+.ct-table .ct-table__cell--checkbox {
   width: var(--space-8);
   text-align: center;
 }
 
-.ct-table__cell--numeric {
+.ct-table .ct-table__cell--numeric {
   text-align: end;
   font-variant-numeric: tabular-nums;
 }
 
-.ct-table__cell--actions {
+.ct-table .ct-table__cell--actions {
   text-align: end;
   white-space: nowrap;
 }

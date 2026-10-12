@@ -284,3 +284,42 @@ export const Table = {
     }
   },
 };
+
+/** Cell modifiers align their column; they must win over the table's base cell alignment. */
+export const CellTypes = {
+  render: () => `
+  <div class="ct-table-wrap" style="max-width: 720px;">
+    <table class="ct-table">
+      <thead>
+        <tr>
+          <th scope="col" class="ct-table__cell--checkbox">
+            <input class="ct-check__input" type="checkbox" aria-label="Select all rows" />
+          </th>
+          <th scope="col">Name</th>
+          <th scope="col" class="ct-table__cell--numeric">Pages</th>
+          <th scope="col" class="ct-table__cell--actions">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="ct-table__cell--checkbox">
+            <input class="ct-check__input" type="checkbox" aria-label="Select Alpha" />
+          </td>
+          <td>Alpha</td>
+          <td class="ct-table__cell--numeric">1,240</td>
+          <td class="ct-table__cell--actions"><button class="ct-button ct-button--ghost ct-button--sm" type="button">Edit</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+`,
+  play: async ({ canvasElement }) => {
+    const alignment = (selector) =>
+      [...canvasElement.querySelectorAll(selector)].map((cell) => getComputedStyle(cell).textAlign);
+
+    expect(alignment('.ct-table__cell--numeric')).toEqual(['end', 'end']);
+    expect(alignment('.ct-table__cell--actions')).toEqual(['end', 'end']);
+    expect(alignment('.ct-table__cell--checkbox')).toEqual(['center', 'center']);
+    expect(alignment('tbody td:nth-child(2)')).toEqual(['start']);
+  },
+};

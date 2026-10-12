@@ -10,6 +10,9 @@
   --ct-tabs-indicator-color: var(--color-brand-accent);
 
   display: grid;
+  /* Clamped content track: a panel's projected content wraps or scrolls inside
+     the tabs instead of widening them. See `.ct-card__body`. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--ct-tabs-gap);
 }
 
@@ -119,7 +122,8 @@ a.ct-tabs__trigger:active {
 /* Vertical orientation */
 
 .ct-tabs--vertical {
-  grid-template-columns: auto 1fr;
+  /* The panel column is clamped so wide content stays inside the tabs. */
+  grid-template-columns: auto minmax(0, 1fr);
 }
 
 .ct-tabs--vertical .ct-tabs__list {

@@ -37,7 +37,7 @@ export default {
     docs: {
       description: {
         component:
-          'Grid content slots — `.ct-card__body`, `.ct-modal__body`, `.ct-drawer__body`, `.ct-field`, `.ct-alert` and `.ct-confirmation` — clamp their content track. Wide projected content stays inside the surface and scrolls or wraps there instead of stretching the surface past the space it was given.',
+          'Grid content slots — `.ct-card__body`, `.ct-modal__body`, `.ct-drawer__body`, `.ct-field`, `.ct-alert`, `.ct-confirmation` and `.ct-tabs` — clamp their content track. Wide projected content stays inside the surface and scrolls or wraps there instead of stretching the surface past the space it was given.',
       },
     },
   },
@@ -84,6 +84,23 @@ export const WideContentStaysInside = {
       `
       <div class="ct-drawer__body" data-slot="drawer">
         <div>${wideTable('Drawer ledger rows')}</div>
+      </div>`
+    )}
+
+    ${host(
+      'Tabs',
+      `
+      <div class="ct-tabs" data-slot="tabs">
+        <div class="ct-tabs__list" role="tablist" aria-label="Ledger views">
+          <button class="ct-tabs__trigger" type="button" role="tab" aria-selected="true"
+            aria-controls="containment-panel-rows" id="containment-tab-rows" tabindex="0">Rows</button>
+          <button class="ct-tabs__trigger" type="button" role="tab" aria-selected="false"
+            aria-controls="containment-panel-totals" id="containment-tab-totals" tabindex="-1">Totals</button>
+        </div>
+        <div>
+          <div class="ct-tabs__panel" role="tabpanel" id="containment-panel-rows"
+            aria-labelledby="containment-tab-rows">${wideTable('Tab ledger rows')}</div>
+        </div>
       </div>`
     )}
 
@@ -135,7 +152,7 @@ export const WideContentStaysInside = {
     };
 
     const slots = canvasElement.querySelectorAll('[data-slot]');
-    expect(slots).toHaveLength(8);
+    expect(slots).toHaveLength(9);
 
     for (const slot of slots) {
       // The columns fit the slot instead of growing to the content's max-content size.
@@ -146,7 +163,7 @@ export const WideContentStaysInside = {
 
     // Wide content scrolls inside its own scroll container instead of widening the surface.
     const wraps = canvasElement.querySelectorAll('.ct-table-wrap');
-    expect(wraps).toHaveLength(3);
+    expect(wraps).toHaveLength(4);
     for (const wrap of wraps) {
       expect(wrap.scrollWidth).toBeGreaterThan(wrap.clientWidth);
       expect(wrap.getBoundingClientRect().width).toBeLessThanOrEqual(320.5);
