@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Development toolchain updated for two new advisories that failed the CI audit gate: Vitest
+  4.1.11 (`@vitest/mocker` path traversal, GHSA-82fw-gwwq-j7x9) and `source-map-js` 1.2.2
+  (event-loop denial of service, GHSA-68fv-2mgg-jv7q). Development dependencies only; the
+  published CSS, tokens and behaviors are unchanged.
+
 ## [2.3.2] - 2026-10-12
 
 ### Fixed
