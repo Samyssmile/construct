@@ -13,6 +13,14 @@ describe('forced-colors contract', () => {
   beforeEach(async () => {
     document.body.innerHTML = `
       <main>
+        <section class="ct-relay">
+          <span class="ct-relay-mark" aria-hidden="true"></span>
+          <svg aria-hidden="true" width="100" height="20">
+            <path class="ct-relay-route" data-state="pending" d="M0 5H100"/>
+            <path class="ct-relay-route" data-state="blocked" d="M0 15H100"/>
+          </svg>
+          <button class="ct-relay-node" aria-pressed="true" data-in="blocked">Review</button>
+        </section>
         <section class="ct-aperture">
           <figure class="ct-aperture-poster"><span class="ct-aperture-mark" aria-hidden="true"></span><figcaption>Aperture</figcaption></figure>
           <div class="ct-aperture-rule" aria-hidden="true"></div>
@@ -114,6 +122,18 @@ describe('forced-colors contract', () => {
     action.focus();
     expect(Number.parseFloat(getComputedStyle(action).outlineWidth)).toBeGreaterThanOrEqual(3);
     expect(getComputedStyle(action).outlineColor).not.toBe(getComputedStyle(document.querySelector('.ct-aperture')).backgroundColor);
+  });
+
+  it('distinguishes Relay selections, contacts and interrupted routes in system colors', () => {
+    const node = document.querySelector('.ct-relay-node');
+    expect(getComputedStyle(node).borderTopStyle).toBe('double');
+    expect(getComputedStyle(node, '::before').borderTopStyle).toBe('solid');
+    expect(getComputedStyle(document.querySelector('.ct-relay-mark')).forcedColorAdjust).toBe('none');
+    const [pending, blocked] = [...document.querySelectorAll('.ct-relay-route')].map(route => getComputedStyle(route));
+    expect(pending.stroke).not.toBe('none');
+    expect(blocked.strokeDasharray).not.toBe(pending.strokeDasharray);
+    node.focus();
+    expect(Number.parseFloat(getComputedStyle(node).outlineWidth)).toBeGreaterThanOrEqual(3);
   });
 
   it('keeps the switch track visible without shadows', () => {

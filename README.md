@@ -25,12 +25,13 @@
 Construct is a **single source of design truth** that ships portable CSS, validated design tokens, and opt-in headless behaviors — without framework lock-in. Style values live once as JSON tokens and compile to CSS custom properties, JSON, and typed TypeScript exports. Components use `ct-` classes and ARIA/data state, so they work anywhere that renders DOM.
 
 - 🎯 **Three token layers** — primitive, semantic, and component contracts with schema and contrast validation
-- 🧩 **Framework-agnostic** — 51 standalone component style entries and a full CSS bundle
+- 🧩 **Framework-agnostic** — 52 standalone component style entries and a full CSS bundle
 - ♿ **Accessibility first** — WCAG 2.2 AA targets, tested ARIA/keyboard controllers, focus and forced-colors contracts
 - ⚙️ **Optional behavior** — nine typed, dependency-free ESM controllers; importing CSS never starts JavaScript
 - 🎨 **Four theme scopes** — `light`, `dark`, `high-contrast`, `high-contrast-dark`, with system-preference fallback
 - 📐 **The "datum" grammar** — a signature orange reference line for focus / active / current state
 - ◐ **Aperture** — an additional signature look with a split oval, cobalt surfaces and expressive typography; [usage and preview](docs/aperture.md)
+- **[Relay](docs/relay.md)** gives dependencies a direction. Follow the branching paths, milestones and stops in the [Finix example](relay.demo.html).
 - 🛠️ **Typed tokens** — autocomplete-friendly TypeScript exports
 - 📖 **Interactive docs** — every component documented & a11y-tested in [Storybook](https://samyssmile.github.io/construct/)
 
@@ -99,6 +100,7 @@ Set `data-theme` on the root element (or any container) to switch modes:
 | `light` | Default theme |
 | `dark` | Dark theme |
 | `high-contrast` | Maximum-contrast theme |
+| `high-contrast-dark` | Maximum contrast on a dark background |
 
 With **no** `data-theme` set, Construct respects system preferences automatically:
 `prefers-color-scheme: dark` → dark, `prefers-contrast: more` → high-contrast.
@@ -134,7 +136,7 @@ npx construct-theme --theme node_modules/@neuravision/construct/themes/walnut.th
 
 ## 🧩 Components
 
-51 standalone component style entries, documented and accessibility-tested in [Storybook](https://samyssmile.github.io/construct/).
+52 standalone component style entries, documented and accessibility-tested in [Storybook](https://samyssmile.github.io/construct/).
 
 | Category | Components |
 |----------|-----------|
@@ -218,6 +220,7 @@ npm test                 # run behavior, Storybook, touch & forced-colors browse
 - [Design Guidelines](docs/guidelines.md) — do's, don'ts & accessibility patterns
 - [Component Usage](components/README.md) — HTML patterns and examples
 - [Aperture](docs/aperture.md) — split-oval signature, integration and theme examples
+- [Relay](docs/relay.md) — visual dependency maps, status and the interactive Finix preview
 - [Token Reference](tokens/README.md) — token structure & naming
 - [Architecture](docs/architecture.md) — package layers and ownership boundaries
 - [Headless Behaviors](docs/behaviors.md) — typed controllers and lifecycle

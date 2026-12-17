@@ -1,5 +1,19 @@
 {
   "color": {
+    "relay": {
+      "canvas": "{color.stone.0}",
+      "surface": "{color.stone.0}",
+      "ink": "{color.slate.950}",
+      "muted": "{color.slate.950}",
+      "border": "{color.slate.950}",
+      "track": "{color.slate.950}",
+      "accent": "{color.indigo.700}",
+      "onAccent": "{color.stone.0}",
+      "signal": "{color.slate.950}",
+      "onSignal": "{color.stone.0}",
+      "stop": "{color.red.700}",
+      "complete": "{color.green.900}"
+    },
     "aperture": {
       "paper": "{color.stone.0}",
       "surface": "{color.stone.0}",

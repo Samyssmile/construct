@@ -27,6 +27,20 @@ const schemaPaths = {
 const builtInThemeNames = new Set(['light', 'dark', 'high-contrast', 'high-contrast-dark']);
 
 const defaultContrastPairs = [
+  ...['canvas', 'surface'].flatMap((background) =>
+    ['ink', 'muted', 'accent', 'stop', 'complete', 'track'].map((foreground) => ({
+      name: `relay ${foreground} on ${background}`,
+      foreground: `components.relay.${foreground}`,
+      background: `components.relay.${background}`,
+      minRatio: foreground === 'track' ? 3 : 4.5,
+    }))
+  ),
+  ...['accent', 'signal'].map((background) => ({
+    name: `relay text on ${background}`,
+    foreground: background === 'accent' ? 'components.relay.onAccent' : 'components.relay.onSignal',
+    background: `components.relay.${background}`,
+    minRatio: 4.5,
+  })),
   ...['ink', 'muted'].flatMap((foreground) =>
     ['paper', 'surface'].map((background) => ({
       name: `aperture ${foreground} on ${background}`,
@@ -852,6 +866,7 @@ const validateCssShadow = (value, label) => {
 };
 
 const componentColorPaths = new Set([
+  ...['canvas', 'surface', 'ink', 'muted', 'border', 'track', 'accent', 'onAccent', 'signal', 'onSignal', 'stop', 'complete'].map((name) => `relay.${name}`),
   ...['paper', 'surface', 'ink', 'muted', 'accent', 'onAccent', 'border'].map((name) => `aperture.${name}`),
   'button.background',
   'button.backgroundHover',
@@ -874,6 +889,8 @@ const componentColorPaths = new Set([
 ]);
 
 const componentLengthPaths = new Set([
+  'relay.radius',
+  'relay.lineWidth',
   'aperture.markSize',
   'aperture.actionHeight',
   'aperture.panelRadius',
@@ -899,6 +916,7 @@ const componentLengthPaths = new Set([
 ]);
 
 const componentPositiveLengthPaths = new Set([
+  'relay.lineWidth',
   'aperture.markSize',
   'aperture.actionHeight',
   'button.height',

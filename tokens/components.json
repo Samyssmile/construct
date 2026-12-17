@@ -1,4 +1,21 @@
 {
+  "relay": {
+    "canvas": "{color.relay.canvas}",
+    "surface": "{color.relay.surface}",
+    "ink": "{color.relay.ink}",
+    "muted": "{color.relay.muted}",
+    "border": "{color.relay.border}",
+    "track": "{color.relay.track}",
+    "accent": "{color.relay.accent}",
+    "onAccent": "{color.relay.onAccent}",
+    "signal": "{color.relay.signal}",
+    "onSignal": "{color.relay.onSignal}",
+    "stop": "{color.relay.stop}",
+    "complete": "{color.relay.complete}",
+    "fontFamily": "{font.family.relay}",
+    "radius": "12px",
+    "lineWidth": "2px"
+  },
   "aperture": {
     "paper": "{color.aperture.paper}",
     "surface": "{color.aperture.surface}",

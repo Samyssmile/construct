@@ -272,6 +272,25 @@ All colors use `--component-aperture-*` tokens. Mark size can be overridden with
 `--ct-aperture-mark-size`. See [the design and integration guide](../docs/aperture.md)
 and **Patterns → Aperture Grammar** in Storybook.
 
+### Relay Grammar
+
+Use Relay for dependencies, handoffs and milestones. Import
+`@neuravision/construct/components/relay.css` after foundations, or use the full bundle.
+
+```html
+<section class="ct-relay" aria-label="Production">
+  <button type="button" class="ct-relay-node" data-state="blocked" aria-pressed="false">
+    <span class="ct-relay-node__title">Print proof</span>
+    <span class="ct-relay-status">Blocked</span>
+    <span class="ct-relay-node__foot">Alex · Waiting for editorial approval</span>
+  </button>
+</section>
+```
+
+The host handles selection and displays the dependencies in text. See the
+[public classes and data attributes](../docs/relay.md) and **Patterns → Relay Grammar**
+for routing, four themes, a compact view and keyboard interactions.
+
 ### Datum Primitives
 
 The reference-line grammar from `components/datum.css` — Construct's orange signature as reusable

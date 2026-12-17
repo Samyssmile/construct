@@ -1,5 +1,24 @@
 {
   "color": {
+    "indigo": {
+      "50": "#EEF2FF",
+      "100": "#E0E7FF",
+      "300": "#A5B4FC",
+      "600": "#4F46E5",
+      "700": "#4338CA",
+      "950": "#222547"
+    },
+    "slate": {
+      "50": "#F8FAFC",
+      "200": "#E2E8F0",
+      "300": "#CBD5E1",
+      "400": "#94A3B8",
+      "500": "#818EA2",
+      "600": "#52627A",
+      "700": "#334155",
+      "900": "#0F172A",
+      "950": "#080E1C"
+    },
     "cobalt": {
       "200": "#A5B4FF",
       "500": "#2448FF",
@@ -126,6 +145,7 @@
   },
   "font": {
     "family": {
+      "system": "system-ui, -apple-system, 'Segoe UI', sans-serif",
       "grotesk": "Arial, Helvetica, sans-serif",
       "brand": "Lato",
       "text": "Lato",

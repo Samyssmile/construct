@@ -18,3 +18,25 @@ For a full component bundle, replace the selective component imports with:
 ```
 
 See [Headless behaviors](../../docs/behaviors.md) for the complete controller API and lifecycle rules.
+
+## Select a Relay stop
+
+Import `@neuravision/construct/components/relay.css` after foundations, or use the
+full bundle. A native button lets React use a single selection value for the map,
+board and detail region. Render the same records in either view.
+
+```jsx
+function Stop({ item, selectedId, onSelect }) {
+  return (
+    <button className="ct-relay-node" type="button" data-state={item.state}
+      aria-pressed={selectedId === item.id} onClick={() => onSelect(item.id)}>
+      <span className="ct-relay-node__title">{item.title}</span>
+      <span className="ct-relay-status">{item.statusLabel}</span>
+      <span className="ct-relay-node__foot">{item.owner} · {item.prerequisite}</span>
+    </button>
+  );
+}
+```
+
+Wrap the view in `.ct-relay`. If you draw routes, measure the button refs after
+layout and disconnect the resize observer on unmount. See [Relay](../../docs/relay.md).

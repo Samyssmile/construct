@@ -1,0 +1,56 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Patterns/Relay Integration" tags={['!autodocs']} />
+
+# Relay
+
+[Open Finix](?path=/story/patterns-relay-grammar--showcase) ·
+[Board](?path=/story/patterns-relay-grammar--board) ·
+[Compact](?path=/story/patterns-relay-grammar--compact) ·
+[Four themes](?path=/story/patterns-relay-grammar--theme-matrix)
+
+The three lines in the Finix mark repeat in each milestone flag. Selecting a
+task highlights its incoming and outgoing paths. Arrows point to successors
+and pause bars mark a blocked handoff.
+
+Select **Inhaltspflege** in the [project plan](?path=/story/patterns-relay-grammar--showcase).
+Follow **Textfreigabe · Sam**. Complete the last step and see what changes in the
+board. Edits last until you reload the example.
+
+## Use in a product
+
+```css
+@import '@neuravision/construct/foundations.css';
+@import '@neuravision/construct/components/relay.css';
+```
+
+```html
+<section class="ct-relay" aria-label="Project">
+  <button class="ct-relay-node" type="button" data-state="blocked" aria-pressed="false">
+    <span class="ct-relay-node__title">Publish</span>
+    <span class="ct-relay-status">Blocked</span>
+    <span class="ct-relay-node__foot">Mira · Waiting on Sam</span>
+  </button>
+</section>
+```
+
+The host supplies the selection handler, task records and details. Keep status
+visible in text. Use `data-state` for progress and `aria-pressed` for selection.
+Keep `ct-relay-mark`, `ct-relay-flag` and the `ct-relay-routes` SVG decorative.
+Give every icon-only action an accessible name.
+
+| Connection | Cue |
+| --- | --- |
+| Active | Solid path with an arrow |
+| Pending | Dashed path with an arrow |
+| Blocked | Dotted path with a pause symbol |
+
+Place the SVG in a `ct-relay-map` behind the native buttons. The example in
+`examples/relay/routes.js` measures rendered stops and positions each arrow.
+Apply `data-linked` to the paths that touch the selected task. Set `data-vertical`
+on the map when the layout flows from top to bottom. Include the predecessor
+and owner in text so that the connection remains available without the graphic.
+
+Use Tab and Enter to [follow a dependency](?path=/story/patterns-relay-grammar--blockers).
+Try **Bearbeiten** to edit prerequisites without dragging. Press Escape to return.
+See `docs/relay.md` in the package for the complete class and token reference.

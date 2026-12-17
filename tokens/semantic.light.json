@@ -1,5 +1,19 @@
 {
   "color": {
+    "relay": {
+      "canvas": "{color.slate.50}",
+      "surface": "{color.stone.0}",
+      "ink": "{color.slate.900}",
+      "muted": "{color.slate.600}",
+      "border": "{color.slate.200}",
+      "track": "{color.slate.500}",
+      "accent": "{color.indigo.600}",
+      "onAccent": "{color.stone.0}",
+      "signal": "{color.indigo.50}",
+      "onSignal": "{color.indigo.700}",
+      "stop": "{color.red.500}",
+      "complete": "{color.green.700}"
+    },
     "aperture": {
       "paper": "{color.graphite.50}",
       "surface": "{color.graphite.100}",
@@ -105,6 +119,7 @@
   "font": {
     "family": {
       "aperture": "{font.family.grotesk}",
+      "relay": "{font.family.system}",
       "heading": "{font.family.brand}",
       "body": "{font.family.text}",
       "code": "{font.family.mono}"

@@ -39,6 +39,7 @@ The generated CSS names follow the same distinction:
 - `semantic.light.json`
 - `semantic.dark.json`
 - `semantic.high-contrast.json`
+- `semantic.high-contrast-dark.json`
 - `components.json`
 
 ### Generated outputs
