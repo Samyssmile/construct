@@ -22,7 +22,16 @@ const schemaPaths = {
   semantic: path.join(schemasDir, 'semantic.schema.json'),
   components: path.join(schemasDir, 'components.schema.json'),
   theme: path.join(schemasDir, 'theme.schema.json'),
+  grammar: path.join(schemasDir, 'grammar.schema.json'),
 };
+
+/** Grammar sources (`tokens/grammar.<name>.json`) re-map semantic tokens inside a data-grammar scope. */
+const listGrammarSources = () =>
+  fs
+    .readdirSync(tokensDir)
+    .filter((file) => /^grammar\.[a-z][a-z0-9-]*\.json$/.test(file))
+    .sort()
+    .map((file) => path.join(tokensDir, file));
 
 const builtInThemeNames = new Set(['light', 'dark', 'high-contrast', 'high-contrast-dark']);
 
@@ -1270,6 +1279,92 @@ const buildTokens = (options) => {
     });
   }
 
+  /*
+   * Grammars (e.g. Aperture as app grammar): every value must reference an existing token so that
+   * one generated block follows all themes – including nested [data-theme] scopes. Each grammar is
+   * resolved against every built-in theme and must pass the same contrast gates as the themes.
+   */
+  const grammars = listGrammarSources().map((grammarPath) => {
+    const grammar = readJson(grammarPath);
+    const relativeGrammarPath = path.relative(designDir, grammarPath);
+    validateSchema(grammar, schemas.grammar, relativeGrammarPath);
+    assertSafeOverrideValues(grammar.semantic, `${relativeGrammarPath}.semantic`);
+    assertKnownOverride(grammar.semantic, semanticLightRaw, relativeGrammarPath);
+    const overrides = flatten(grammar.semantic);
+    for (const entry of overrides) {
+      if (parseReference(entry.value) === null) {
+        throw new Error(
+          `${relativeGrammarPath}: semantic.${entry.pathKey} must reference a token so the grammar follows every theme.`
+        );
+      }
+    }
+    const results = Object.values(builtInThemes).map((theme) => {
+      const semanticRaw = mergeDeep(theme.semanticRaw, grammar.semantic);
+      validateSchema(semanticRaw, schemas.semantic, `${relativeGrammarPath} on theme ${theme.name}`);
+      const layers = buildThemeLayers(`${theme.name} + ${grammar.name}`, semanticRaw, theme.componentRaw);
+      validateResolvedThemeValues({ name: `${theme.name} + ${grammar.name}`, ...layers });
+      return {
+        theme: theme.name,
+        layers,
+        contrastResults: validateContrast({
+          themeName: `${theme.name} + ${grammar.name} grammar`,
+          primitiveLayer,
+          semanticLayer: layers.semanticLayer,
+          componentLayer: layers.componentLayer,
+          pairs: defaultContrastPairs,
+          report: options.reportContrast,
+        }),
+      };
+    });
+    const overriddenNames = new Set(overrides.map((entry) => semanticVarName(entry.path)));
+    const entries = results[0].layers.semanticLayer.cssEntries.filter((entry) =>
+      overriddenNames.has(entry.name)
+    );
+    return { name: grammar.name, selector: grammar.selector, source: relativeGrammarPath, entries, results };
+  });
+
+  /*
+   * :root[...] outranks the system-preference blocks (:root:not([data-theme])); the descendant
+   * [data-theme] selector re-applies the re-map below nested theme scopes, which otherwise reset
+   * the semantic tokens to the default grammar.
+   */
+  const grammarBlocks = grammars.flatMap((grammar) => {
+    if (!grammar.entries.length) return [];
+    const selectors = [`:root${grammar.selector}`, grammar.selector, `${grammar.selector} [data-theme]`];
+    // In a subtree, inherited component variables have already resolved against the parent.
+    // Rebind just the aliases of remapped roles. Explicit themes on the same node take priority.
+    const references = new Set(grammar.entries.map(({ name }) => `var(--${name})`));
+    const aliases = builtInThemes.light.componentLayer.cssEntries.filter(({ value }) =>
+      references.has(value)
+    );
+    const defaults = new Map(aliases.map(({ name, value }) => [name, value]));
+    const nestedSelector = `:where(${grammar.selector})`;
+    const customAliases = customThemes.flatMap((theme) => {
+      const overrides = theme.componentLayer.cssEntries.filter(({ name, value }) =>
+        defaults.has(name) && defaults.get(name) !== value
+      );
+      if (!overrides.length) return [];
+      return [
+        `@scope (${theme.selector}) to ([data-theme]) {`,
+        `  ${nestedSelector} {`,
+        ...section(`Component overrides (${theme.name})`, overrides, 4),
+        '  }',
+        '}',
+      ];
+    });
+    return [
+      `/* Grammar: ${grammar.name} (${grammar.source}) */`,
+      `${selectors.join(',\n')} {`,
+      ...section(`Semantic (${grammar.name} grammar)`, grammar.entries),
+      '}',
+      `${nestedSelector} {`,
+      ...section(`Component aliases (${grammar.name} grammar)`, aliases),
+      '}',
+      ...customAliases,
+      '',
+    ];
+  });
+
   const lightTheme = builtInThemes.light;
   const darkSemanticDiff = cssDiffEntries(lightTheme.semanticLayer, builtInThemes.dark.semanticLayer);
   const darkSemanticEntries = builtInThemes.dark.semanticLayer.cssEntries;
@@ -1421,6 +1516,8 @@ const buildTokens = (options) => {
       highContrastDarkSemanticEntries,
       highContrastDarkComponentEntries
     ),
+    /* Grammars come last so their re-map wins over theme and system-preference blocks. */
+    ...grammarBlocks,
   ];
 
   const semanticThemes = {};
@@ -1436,6 +1533,7 @@ const buildTokens = (options) => {
     formatVersion: 1,
     layers: ['primitives', 'semantic', 'components'],
     themes: allThemes.map((theme) => theme.name),
+    grammars: grammars.map((grammar) => ({ name: grammar.name, selector: grammar.selector })),
   };
   const cssVars = {
     primitives: primitiveLayer.cssVars,

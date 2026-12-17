@@ -1,0 +1,53 @@
+{
+  "$schema": "../schemas/grammar.schema.json",
+  "name": "aperture",
+  "description": "Aperture als App-Grammatik: Paper und Ink, Kobalt als einziger Akzent, 4-px-Radien, Grotesk. Alle Werte verweisen auf themenabhängige Aperture-Rollen, damit ein Block alle Themes abdeckt.",
+  "selector": "[data-grammar=\"aperture\"]",
+  "semantic": {
+    "color": {
+      "brand": {
+        "primary": "{color.aperture.accent}",
+        "primaryHover": "{color.aperture.accentHover}",
+        "primaryActive": "{color.aperture.accentActive}",
+        "accent": "{color.aperture.accent}",
+        "accentHover": "{color.aperture.accentHover}",
+        "accentActive": "{color.aperture.accentActive}",
+        "accentStrong": "{color.aperture.accentActive}",
+        "onAccent": "{color.aperture.onAccent}"
+      },
+      "text": {
+        "primary": "{color.aperture.ink}",
+        "secondary": "{color.aperture.muted}",
+        "muted": "{color.aperture.muted}",
+        "onPrimary": "{color.aperture.onAccent}"
+      },
+      "background": {
+        "canvas": "{color.aperture.paper}",
+        "surface": "{color.aperture.paper}",
+        "elevated": "{color.aperture.elevated}",
+        "muted": "{color.aperture.surface}",
+        "subtle": "{color.aperture.surface}"
+      },
+      "border": {
+        "subtle": "{color.aperture.borderSubtle}",
+        "default": "{color.aperture.muted}",
+        "strong": "{color.aperture.ink}",
+        "muted": "{color.aperture.borderSubtle}"
+      },
+      "focus": {
+        "ring": "{color.aperture.accent}"
+      }
+    },
+    "font": {
+      "family": {
+        "heading": "{font.family.aperture}",
+        "body": "{font.family.aperture}"
+      }
+    },
+    "radius": {
+      "control": "{radius.sm}",
+      "card": "{radius.sm}",
+      "modal": "{radius.sm}"
+    }
+  }
+}

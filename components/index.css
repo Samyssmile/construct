@@ -65,3 +65,8 @@
 @import './tree.css';
 @import './chart.css';
 @import './status.css';
+@import './stepper.css';
+@import './bottom-nav.css';
+
+/* Aperture as app grammar — signature layer for data-grammar="aperture" (token re-map lives in tokens.css) */
+@import './aperture-app.css';

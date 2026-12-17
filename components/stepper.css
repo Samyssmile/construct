@@ -1,0 +1,178 @@
+/* Stepper — progress indicator for multi-step flows.
+ *
+ * Markup: <nav class="ct-stepper" aria-label> > <ol class="ct-stepper__list"> > <li class="ct-stepper__item">
+ * State is driven by attributes, not modifier classes:
+ *   - aria-current="step" on the current item,
+ *   - data-state="completed" | "error" on finished or failing items.
+ * Each item holds a native <button class="ct-stepper__button"> (disabled = not reachable yet).
+ * Position/state texts for screen readers go into .ct-stepper__sr. */
+
+.ct-stepper {
+  --_marker-size: var(--space-8);
+  --_connector: var(--color-border-default);
+  --_connector-done: var(--color-brand-primary);
+  display: block;
+}
+
+.ct-stepper__list {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ct-stepper--vertical .ct-stepper__list {
+  flex-direction: column;
+}
+
+.ct-stepper__item {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* Connector to the next step. */
+.ct-stepper__item::after {
+  content: '';
+  position: absolute;
+  inset-block-start: calc(var(--_marker-size) / 2 - 1px);
+  inset-inline: calc(var(--_marker-size) + var(--space-2)) var(--space-2);
+  pointer-events: none;
+  height: 2px;
+  background: var(--_connector);
+}
+
+.ct-stepper__item:last-child::after,
+.ct-stepper--vertical .ct-stepper__item::after {
+  display: none;
+}
+
+.ct-stepper__item[data-state='completed']::after {
+  background: var(--_connector-done);
+}
+
+.ct-stepper__button {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-secondary);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.ct-stepper__button:disabled {
+  color: var(--color-text-muted);
+  cursor: default;
+}
+
+/* Keep the label below the connector in the horizontal layout. */
+.ct-stepper:not(.ct-stepper--vertical) .ct-stepper__button {
+  flex-direction: column;
+  gap: 0;
+}
+
+.ct-stepper:not(.ct-stepper--vertical) .ct-stepper__text {
+  max-width: 100%;
+}
+
+.ct-stepper__button:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.ct-stepper__marker {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: var(--_marker-size);
+  height: var(--_marker-size);
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-round);
+  background: var(--color-bg-surface);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-semibold);
+}
+
+.ct-stepper__item[data-state='completed'] .ct-stepper__marker {
+  border-color: var(--color-brand-primary);
+  color: var(--color-brand-primary);
+}
+
+.ct-stepper__item[aria-current='step'] .ct-stepper__marker {
+  border-color: var(--color-brand-primary);
+  background: var(--color-brand-primary);
+  color: var(--color-text-on-primary);
+}
+
+.ct-stepper__item[data-state='error'] .ct-stepper__marker {
+  border-color: var(--color-state-danger);
+  color: var(--color-state-danger-text);
+}
+
+.ct-stepper__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-block-start: var(--space-1);
+}
+
+.ct-stepper__label {
+  overflow-wrap: anywhere;
+}
+
+.ct-stepper__item[aria-current='step'] .ct-stepper__label {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ct-stepper__meta {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.ct-stepper__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Keep every step name available to assistive technology on narrow screens. */
+@media (max-width: 599px) {
+  .ct-stepper:not(.ct-stepper--vertical) .ct-stepper__item:not([aria-current='step']) .ct-stepper__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (forced-colors: active) {
+  .ct-stepper__marker {
+    border-color: ButtonText;
+  }
+
+  .ct-stepper__item[aria-current='step'] .ct-stepper__marker {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  .ct-stepper__item::after {
+    background: ButtonText;
+  }
+}

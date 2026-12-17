@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.5.0] - 2026-12-17
+
 ### Added
 
 - Relay Grammar supplies opt-in dependency paths, milestones, node states and actions in
@@ -15,9 +17,55 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   pairs protect Relay in built-in and custom themes.
 - Storybook's theme menu now includes High Contrast Dark.
 
+### Fixed
+
+- Controls, buttons and cards in an Aperture subtree now pick up the local colours and radii.
+- On small screens, screen readers retain the names of completed and upcoming steps.
+- Horizontal step labels sit below the connector. Bottom navigation actions fill their column.
+
 ### Security
 
 - Updated Storybook, Vitest and their development dependencies to pass the audit gate.
+
+## [2.4.0] - 2026-11-05
+
+### Added
+
+- **Aperture app grammar:** `data-grammar="aperture"` re-maps the semantic tokens for whole
+  applications (paper and ink, cobalt as the only accent, 4px radii, grotesk). The source is
+  `tokens/grammar.aperture.json`; `build-tokens.mjs` emits one reference-only block after all theme
+  and system blocks and validates the default contrast pairs for every theme with the grammar
+  applied. New `schemas/grammar.schema.json`, signature layer `components/aperture-app.css` (seam
+  mark instead of the Datum edge, Datum marks hidden), story **Patterns → Aperture App** and
+  `docs/aperture-app.md`.
+- New Aperture roles `elevated`, `accentHover`, `accentActive`, `borderSubtle` in every theme and
+  primitives cobalt 100/300/600/800/900 and graphite 200/300/700/900.
+- **Stepper (`ct-stepper`):** progress indicator for multi-step flows. Ordered list in a labelled
+  `<nav>`, state from `aria-current="step"` and `data-state="completed" | "error"`, native buttons
+  (disabled = not reachable), `--vertical` modifier, 44px targets, labels collapse to the current step
+  below 600px, forced-colors support. In Aperture the finished path reads as a cobalt seam. Story
+  **Components → Navigation → Stepper**.
+- **Bottom navigation (`ct-bottom-nav`):** primary destinations on small screens, icon + label,
+  current destination via `aria-current="page"` (Datum leading edge on top, Aperture split seam),
+  `--fixed` modifier with safe-area inset, 44px targets. Story
+  **Components → Navigation → Bottom Navigation**.
+
+### Fixed
+
+- Control aliases (`--ct-control-*`) now re-resolve inside nested `[data-theme]` and `[data-grammar]`
+  scopes. Before, they were substituted once at `:root`, so inputs inside a dark section of a light
+  page kept the light background.
+- `.ct-table-wrap` is now a containing block (`position: relative`). Absolutely positioned content in
+  a wide table (e.g. visually hidden header text) was not clipped by the scroll container and made
+  the whole page scroll sideways on phones.
+
+### Security
+
+- Development toolchain updated for new advisories that failed the release audit gate: Storybook
+  10.6.6 (preview origin validation and dev-server code injection, GHSA-f2ph-cmg5-wxc8,
+  GHSA-px85-f4q5-jh77) and Vitest 4.1.12 (`@vitest/mocker` manual-mock injection,
+  GHSA-qxg6-89mg-rqv8, GHSA-xp26-3454-mjgp). Development dependencies only; the published CSS,
+  tokens and behaviors are unchanged.
 
 - Development toolchain updated for two new advisories that failed the CI audit gate: Vitest
   4.1.11 (`@vitest/mocker` path traversal, GHSA-82fw-gwwq-j7x9) and `source-map-js` 1.2.2

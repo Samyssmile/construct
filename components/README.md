@@ -835,6 +835,44 @@ Use `ct-navbar--compact` for dense product headers. Mark expendable actions with
 
 The CSS controls presentation only. Application code must keep `aria-expanded`, `data-state`, focus movement, Escape handling, and focus return in sync.
 
+### Stepper
+
+```html
+<nav class="ct-stepper" aria-label="Einrichtung">
+  <ol class="ct-stepper__list">
+    <li class="ct-stepper__item" data-state="completed">
+      <button class="ct-stepper__button" type="button">
+        <span class="ct-stepper__marker" aria-hidden="true">✓</span>
+        <span class="ct-stepper__text"><span class="ct-stepper__label">Unternehmen</span></span>
+        <span class="ct-stepper__sr">Schritt 1 von 3, erledigt</span>
+      </button>
+    </li>
+    <li class="ct-stepper__item" aria-current="step">…</li>
+    <li class="ct-stepper__item"><button class="ct-stepper__button" type="button" disabled>…</button></li>
+  </ol>
+</nav>
+```
+
+- State: `aria-current="step"` (current), `data-state="completed" | "error"`; unreachable steps are `disabled`.
+- `.ct-stepper--vertical` stacks the steps; below 600px only the current step keeps its label.
+- In `data-grammar="aperture"` the finished path is drawn as a seam.
+
+### Bottom Navigation
+
+```html
+<nav class="ct-bottom-nav ct-bottom-nav--fixed" aria-label="Hauptnavigation">
+  <ul class="ct-bottom-nav__list">
+    <li><a class="ct-bottom-nav__link" href="/rechnungen" aria-current="page">
+      <svg class="ct-bottom-nav__icon" aria-hidden="true">…</svg><span class="ct-bottom-nav__label">Rechnungen</span>
+    </a></li>
+  </ul>
+</nav>
+```
+
+- 3–5 destinations; the current one has `aria-current="page"`.
+- `--fixed` pins the bar to the bottom (safe-area aware). The product hides it above its breakpoint and
+  reserves space at the end of the content (`padding-block-end`).
+
 ### App Shell
 
 App Shell V2 is the recommended layout for new applications. The original `.ct-app-shell` remains a supported compatibility layout and is not being rewritten, so existing DOM and selectors keep working. Both variants now share these public override hooks:
