@@ -81,9 +81,18 @@ try {
     '-1px 2px 4px -2px #000000'
   );
   assert.deepEqual(json.metadata.layers, ['primitives', 'semantic', 'components']);
+  assert.deepEqual(json.metadata.grammars, [{ name: 'aperture', selector: '[data-grammar="aperture"]' }]);
+  assert.ok(css.lastIndexOf('/* Grammar: aperture') > css.lastIndexOf('@media'));
+  assert.ok(css.includes('[data-grammar="aperture"] [data-theme]'));
+  const aliases = css.split(':where([data-grammar="aperture"]) {')[1].split('}')[0];
+  assert.match(aliases, /--component-control-radius: var\(--radius-control\)/);
+  assert.match(aliases, /--component-button-background: var\(--color-brand-primary\)/);
+  assert.doesNotMatch(aliases, /--component-relay-/);
+  const customScope = css.split('@scope ([data-theme="test-brand"]) to ([data-theme])')[1];
+  assert.match(customScope, /--component-button-radius: var\(--radius-pill\)/);
   const componentTokenCount = countLeaves(json.components);
   const explicitThemeTokenCount = countLeaves(json.semantic) + componentTokenCount;
-  for (const themeName of ['light', 'dark', 'high-contrast', 'test-brand']) {
+  for (const themeName of ['light', 'dark', 'high-contrast', 'high-contrast-dark', 'test-brand']) {
     const block = getThemeBlock(css, themeName);
     assert.match(block, /color-scheme: var\(--theme-color-scheme\)/);
     assert.equal((block.match(/--component-/g) ?? []).length, componentTokenCount);

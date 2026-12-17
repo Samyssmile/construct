@@ -21,7 +21,11 @@
       "muted": "{color.stone.0}",
       "accent": "{color.cobalt.200}",
       "onAccent": "{color.graphite.950}",
-      "border": "{color.stone.0}"
+      "border": "{color.stone.0}",
+      "elevated": "{color.graphite.950}",
+      "accentHover": "{color.cobalt.100}",
+      "accentActive": "{color.cobalt.300}",
+      "borderSubtle": "{color.stone.0}"
     },
     "brand": {
       "primary": "{color.stone.0}",

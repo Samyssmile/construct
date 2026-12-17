@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://construct.neuravision.dev/schemas/grammar.schema.json",
+  "title": "Construct grammar",
+  "description": "A grammar re-maps semantic tokens inside a scope (data-grammar attribute). Values must reference existing tokens so that one generated block follows every theme.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "selector", "semantic"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "description": { "type": "string" },
+    "selector": { "type": "string", "pattern": "^\\[data-grammar=\"[a-z][a-z0-9-]*\"\\]$" },
+    "semantic": { "type": "object" }
+  }
+}

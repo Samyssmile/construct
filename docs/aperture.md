@@ -112,3 +112,11 @@ an underlined selected radio label.
 Storybook includes interaction and automated accessibility checks. Touch and
 forced-colors suites cover the new controls. These are bounded automated checks,
 not a claim that any consuming page is completely WCAG conformant.
+
+## App grammar
+
+Aperture can also style complete applications: set `data-grammar="aperture"` on `<html>` (or a
+subtree). The editorial primitives above stay available; app components switch to paper, ink and
+cobalt. Rules: one dominant mark per composition, cobalt only for the main focus (one primary action
+per view), and never Datum and Aperture signatures on the same surface. Details, token table and
+verification: [aperture-app.md](aperture-app.md).

@@ -1,4 +1,8 @@
-:root {
+/* Re-resolve the aliases at every theme and grammar scope: custom properties are substituted where
+   they are declared, so a root-only declaration would freeze light values inside nested scopes. */
+:root,
+[data-theme],
+[data-grammar] {
   --ct-control-bg: var(--component-control-background);
   --ct-control-bg-hover: var(--component-control-background-hover);
   --ct-control-bg-disabled: var(--component-control-background-disabled);

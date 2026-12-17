@@ -1,0 +1,120 @@
+/* Aperture as app grammar — signature layer.
+ *
+ * Activated by data-grammar="aperture" (on <html> or any subtree). The token re-map itself is
+ * generated from tokens/grammar.aperture.json into tokens.css; this file only swaps the Datum
+ * signature for Aperture motifs inside that scope:
+ *   - the orange leading edge becomes a split cobalt seam mark (46 / 8 / 46 rhythm),
+ *   - Datum registration marks and eyebrow ticks are hidden, eyebrows read like aperture labels,
+ *   - text and brand typography switch to the grotesk stack.
+ * Without the attribute nothing in this file matches, so Datum surfaces are unchanged. */
+
+[data-grammar='aperture'] {
+  --font-family-text: var(--font-family-aperture);
+  --font-family-brand: var(--font-family-aperture);
+}
+
+/* Seam mark: current navigation item, active list item. */
+[data-grammar='aperture']
+  :is(
+    .ct-nav-item--active,
+    .ct-nav-item[aria-current='page'],
+    .ct-list__item--active,
+    .ct-list__item[data-state='active'],
+    .ct-list__item[aria-selected='true']
+  ),
+[data-grammar='aperture']
+  .ct-table
+  tbody
+  tr:is([aria-selected='true'], [aria-current='true'], [data-state='selected'])
+  > :first-child {
+  box-shadow: none;
+  background-image: linear-gradient(
+    to bottom,
+    var(--color-brand-accent) 0 46%,
+    transparent 46% 54%,
+    var(--color-brand-accent) 54% 100%
+  );
+  background-repeat: no-repeat;
+  background-size: var(--component-datum-edge-width) calc(100% - var(--space-2));
+  background-position: left 0 top var(--space-2);
+}
+
+[data-grammar='aperture']
+  :is(
+    .ct-nav-item--active,
+    .ct-nav-item[aria-current='page'],
+    .ct-list__item--active,
+    .ct-list__item[data-state='active'],
+    .ct-list__item[aria-selected='true']
+  ):dir(rtl) {
+  background-position: right 0 top var(--space-2);
+}
+
+/* Sorted table column: horizontal seam instead of a continuous underline. */
+[data-grammar='aperture'] .ct-table thead th:is([aria-sort='ascending'], [aria-sort='descending']) {
+  box-shadow: none;
+  background-image: linear-gradient(
+    to right,
+    var(--color-brand-accent) 0 46%,
+    transparent 46% 54%,
+    var(--color-brand-accent) 54% 100%
+  );
+  background-repeat: no-repeat;
+  background-size: 100% var(--component-datum-edge-width);
+  background-position: left bottom;
+}
+
+/* Datum cards and frames become quiet paper cards with a hairline. */
+[data-grammar='aperture'] :is(.ct-datum-frame, .ct-card--datum, .ct-frame--datum)::before {
+  display: none;
+}
+
+[data-grammar='aperture'] .ct-card[data-state='active'] {
+  box-shadow: var(--component-card-shadow);
+  border-color: var(--color-brand-accent);
+}
+
+/* Eyebrows read as aperture labels; the orange tick disappears. */
+[data-grammar='aperture'] .ct-eyebrow::before,
+[data-grammar='aperture'] .ct-eyebrow--numbered::after {
+  display: none;
+}
+
+[data-grammar='aperture'] .ct-eyebrow {
+  color: var(--color-text-secondary);
+  padding-inline-start: 0;
+}
+
+/* Stepper: the finished part of the path reads as a seam (46 / 8 / 46), not a solid line. */
+[data-grammar='aperture'] .ct-stepper__item[data-state='completed']::after {
+  background: linear-gradient(
+    to right,
+    var(--color-brand-accent) 0 46%,
+    transparent 46% 54%,
+    var(--color-brand-accent) 54% 100%
+  );
+}
+
+/* Bottom navigation: split seam instead of the Datum leading edge. */
+[data-grammar='aperture'] .ct-bottom-nav__link[aria-current='page']::before {
+  background: linear-gradient(
+    to right,
+    var(--color-brand-accent) 0 46%,
+    transparent 46% 54%,
+    var(--color-brand-accent) 54% 100%
+  );
+}
+
+@media (forced-colors: active) {
+  [data-grammar='aperture']
+    :is(
+      .ct-nav-item--active,
+      .ct-nav-item[aria-current='page'],
+      .ct-list__item--active,
+      .ct-list__item[data-state='active'],
+      .ct-list__item[aria-selected='true']
+    ),
+  [data-grammar='aperture'] .ct-table thead th:is([aria-sort='ascending'], [aria-sort='descending']) {
+    background-image: none;
+  }
+}

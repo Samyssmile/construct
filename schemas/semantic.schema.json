@@ -48,7 +48,10 @@
         "aperture": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["paper", "surface", "ink", "muted", "accent", "onAccent", "border"],
+          "required": [
+            "paper", "surface", "ink", "muted", "accent", "onAccent", "border",
+            "elevated", "accentHover", "accentActive", "borderSubtle"
+          ],
           "properties": {
             "paper": { "$ref": "#/$defs/token" },
             "surface": { "$ref": "#/$defs/token" },
@@ -56,7 +59,11 @@
             "muted": { "$ref": "#/$defs/token" },
             "accent": { "$ref": "#/$defs/token" },
             "onAccent": { "$ref": "#/$defs/token" },
-            "border": { "$ref": "#/$defs/token" }
+            "border": { "$ref": "#/$defs/token" },
+            "elevated": { "$ref": "#/$defs/token" },
+            "accentHover": { "$ref": "#/$defs/token" },
+            "accentActive": { "$ref": "#/$defs/token" },
+            "borderSubtle": { "$ref": "#/$defs/token" }
           }
         },
         "brand": {
