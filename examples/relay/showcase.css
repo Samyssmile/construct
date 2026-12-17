@@ -1,0 +1,710 @@
+/* Finix example layout. The reusable stops, routes and actions live in components/relay.css. */
+.finix {
+  --ink: var(--component-relay-ink);
+  --paper: var(--component-relay-surface);
+  --soft: var(--component-relay-canvas);
+  --muted: var(--component-relay-muted);
+  --line: var(--component-relay-border);
+  --accent: var(--component-relay-accent);
+  --tint: var(--component-relay-signal);
+  --alarm: var(--component-relay-stop);
+  --gutter: clamp(1rem, 3.8cqi, 4.5rem);
+  min-block-size: 100dvh;
+}
+
+.finix:fullscreen, .finix[data-expanded] {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.finix[data-expanded] {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+}
+
+.finix :is(h2, h3, p, fieldset) {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+}
+
+.finix svg { flex: none; }
+.finix [hidden] { display: none; }
+
+.finix-sr, .finix-skip:not(:focus), .finix-board .ct-relay-status {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.finix-skip:focus {
+  position: absolute;
+  z-index: 1;
+  background: var(--paper);
+  color: var(--accent);
+  padding: 1rem;
+  inset: 0.5rem auto auto 0.5rem;
+}
+
+.finix :where(button:not(.ct-relay-action, .ct-relay-node)) {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  padding: 0;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: 500 0.875rem/1.35 var(--component-relay-font-family);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.finix-bar {
+  position: relative;
+  min-block-size: 4rem;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding-inline: max(var(--gutter), (100% - 106rem) / 2 + var(--gutter));
+  background: var(--paper);
+  border-block-end: 1px solid var(--line);
+}
+
+.finix-brand, .finix-views, .finix-tools, .finix-progress, .finix-actions,
+.finix-person, .finix-count, .finix-late, .finix-dates, .finix-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.finix-brand {
+  font-size: 1.625rem;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+.finix-brand .ct-relay-mark {
+  color: var(--accent);
+  --ct-relay-mark-size: 2rem;
+}
+
+.finix-studio {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.finix-studio::before {
+  content: '';
+  border-inline-start: 1px solid var(--line);
+  transform: skew(-18deg);
+  block-size: 1.25rem;
+}
+
+.finix-views {
+  position: absolute;
+  justify-self: center;
+  inset-block: 0;
+  align-self: stretch;
+  gap: 1.5rem;
+}
+
+.finix-views button {
+  position: relative;
+  align-self: stretch;
+  padding-inline: 0.25rem;
+  color: var(--muted);
+}
+
+.finix-views [aria-pressed=true] {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.finix-views [aria-pressed=true]::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -1px;
+  border-block-end: 2px solid;
+}
+
+.finix-tools {
+  grid-column: -2;
+  justify-self: end;
+  gap: 0;
+  color: var(--muted);
+}
+
+.finix-tools button:not(.finix-team) { inline-size: 44px; border-radius: 0.5rem; }
+.finix-bar button:focus-visible { outline-offset: -3px; }
+
+.finix main {
+  max-inline-size: 106rem;
+  margin-inline: auto;
+  padding: 0 var(--gutter) 2rem;
+}
+
+.finix-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-block: clamp(1.5rem, 2.3cqi, 2.5rem) 1.5rem;
+}
+
+.finix-progress {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--muted);
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-block-start: 0.5rem;
+  min-block-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.finix-progress-track {
+  inline-size: 5rem;
+  block-size: 0.375rem;
+  border-radius: var(--radius-round);
+  background: var(--line);
+}
+
+.finix-progress-track span {
+  display: block;
+  background: var(--accent);
+  block-size: 100%;
+  border-radius: inherit;
+}
+
+.finix-progress button {
+  color: var(--alarm);
+  min-block-size: 44px;
+  margin-block: -10px;
+  gap: 0.375rem;
+}
+
+.finix-progress button::before {
+  content: '';
+  block-size: 0.9375rem;
+  border-inline-start: 1px solid var(--line);
+  margin-inline-end: 0.375rem;
+}
+
+.finix-actions { gap: 0.625rem; }
+.finix-tools .finix-team { gap: 0; margin-inline-end: 0.625rem; }
+.finix-team::after {
+  content: '';
+  block-size: 1.375rem;
+  margin-inline-start: 1rem;
+  border-inline-end: 1px solid var(--line);
+}
+
+.finix-face {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 1.375rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--color-indigo-700);
+  background: var(--color-indigo-100);
+}
+
+.finix-face[data-person-initial=J] {
+  background: var(--color-teal-50);
+  color: var(--color-teal-800);
+}
+
+.finix-face[data-person-initial=L] {
+  background: var(--color-pink-50);
+  color: var(--color-pink-800);
+}
+
+.finix-face[data-person-initial=S] {
+  background: var(--color-amber-50);
+  color: var(--color-amber-800);
+}
+
+.finix-team .finix-face {
+  inline-size: 2.125rem;
+  font-size: 0.8125rem;
+  border: 2px solid var(--paper);
+}
+
+.finix-team .finix-face + .finix-face { margin-inline-start: -0.5rem; }
+
+.finix-workspace {
+  border-radius: var(--component-relay-radius);
+  border: 1px solid var(--line);
+}
+
+.finix-overview { border-radius: inherit; }
+.finix-result {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  padding: 0.375rem 1.25rem;
+  font-size: 0.875rem;
+}
+
+.finix-result button, .finix-dialog [data-action=reset] { color: var(--accent); }
+
+.finix-board { border-start-start-radius: inherit; border-start-end-radius: inherit; }
+.finix finix-map {
+  --horizontal-gap: clamp(2.25rem, 10.5cqi - 4.7rem, 6.25rem);
+  --pad: clamp(1.25rem, 2.7cqi, 3rem);
+  --ruler: 3rem;
+  display: grid;
+  grid-template-columns: repeat(var(--layers), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--lanes), 1fr);
+  column-gap: var(--horizontal-gap);
+  row-gap: 1.375rem;
+  align-items: center;
+  justify-items: center;
+  padding: calc(var(--ruler) + clamp(2rem, 3.75cqi, 4.25rem)) var(--pad) clamp(2rem, 3.75cqi, 4.25rem);
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
+
+.finix-timeline {
+  position: absolute;
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-columns: inherit;
+  column-gap: inherit;
+  padding-inline: var(--pad);
+  block-size: var(--ruler);
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+  border-block-end: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.finix-period {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.finix-period[aria-current] span {
+  padding: 0.1875rem 0.625rem;
+  border-radius: 0.375rem;
+  font-weight: 600;
+  color: var(--component-relay-on-signal);
+  background: var(--tint);
+}
+
+.finix finix-map .ct-relay-node {
+  grid-column: var(--layer);
+  grid-row: var(--lane) / span 2;
+  max-inline-size: 15.5rem;
+  margin-block: 0.5rem;
+}
+
+.finix .ct-relay-node__foot { margin-block-start: 0.625rem; }
+.finix .ct-relay-node__head { flex-wrap: nowrap; }
+.finix .ct-relay-node__head > span:last-child { display: flex; flex: none; }
+.finix [data-kind=task] .ct-relay-node__head > span:last-child { position: absolute; }
+.finix .finix-late { font-weight: 500; color: var(--alarm); }
+.finix .finix-count { font-variant-numeric: tabular-nums; }
+
+.finix-context {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.finix-context span { display: block; }
+
+finix-map .finix-context, .finix-board .finix-context .finix-next {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.finix-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: var(--soft);
+}
+
+.finix-lane {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.finix-lane h2, .finix-detail h3 {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+
+.finix-lane h2 span, .finix-detail h3 span { color: var(--muted); font-weight: 500; }
+.finix-lane h2 span {
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  min-inline-size: 1.375rem;
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.375rem;
+  background: var(--paper);
+}
+.finix-board .ct-relay-node__foot { order: 1; }
+.finix-lane .finix-add { border: 1px dashed var(--component-relay-track); border-radius: 0.625rem; }
+
+.finix-detail {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 1.15fr 1.15fr;
+  gap: clamp(1rem, 2cqi, 2.25rem);
+  border-block-start: 1px solid var(--line);
+  padding: clamp(1.25rem, 2cqi, 2.75rem) clamp(1.25rem, 2.7cqi, 3rem);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  scroll-margin-block: 0.75rem;
+}
+
+.finix-detail > div { min-inline-size: 0; }
+.finix-detail > div + div {
+  padding-inline-start: clamp(1rem, 2cqi, 2rem);
+  border-inline-start: 1px solid var(--line);
+}
+
+.finix-kicker {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.8125rem;
+}
+.finix-info h2 {
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  margin-block: 0.25rem 0.75rem;
+}
+
+.finix-dates, .finix-info .finix-person {
+  flex-wrap: wrap;
+  color: var(--muted);
+  margin-block-end: 0.5rem;
+}
+
+.finix-dates svg { margin-inline: 0.25rem; }
+.finix-info button { margin-block-start: 0.5rem; }
+.finix-detail h3 { margin-block-end: 0.625rem; }
+.finix-step, .finix-choices label {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: var(--ink);
+  font: inherit;
+  min-block-size: 2.5rem;
+  cursor: pointer;
+}
+
+.finix-step:has(:checked) span { color: var(--muted); text-decoration: line-through; }
+.finix input[type=checkbox] {
+  flex: none;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  margin: 0;
+  cursor: pointer;
+}
+
+.finix-detail p { color: var(--muted); }
+.finix-detail .finix-return { display: none; }
+.finix-detail[data-return] .finix-return {
+  display: inline-flex;
+  justify-self: start;
+  color: var(--accent);
+}
+.finix-links + .finix-links { margin-block-start: 1rem; }
+.finix-links h3 { margin-block-end: 0.25rem; }
+.finix-links button {
+  display: flex;
+  justify-content: start;
+  width: 100%;
+  font-weight: 400;
+  min-block-size: 2.25rem;
+}
+.finix-links button svg:last-child { margin-inline-start: auto; }
+.finix-links button:dir(rtl) svg:last-child { transform: scaleX(-1); }
+.finix-lane h2[data-state=done] svg,
+.finix-links [data-state=done] svg:first-child { color: var(--component-relay-complete); }
+.finix-lane h2[data-state=blocked] svg,
+.finix-links [data-state=blocked] svg:first-child { color: var(--alarm); }
+.finix-lane h2[data-state=active] svg,
+.finix-links [data-state=active] svg:first-child { color: var(--accent); }
+.finix-note { white-space: pre-wrap; }
+.finix-detail .finix-inline, .finix-detail a {
+  display: flex;
+  gap: 0.375rem;
+  width: fit-content;
+  min-block-size: 44px;
+  align-items: center;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.finix-dialog {
+  color: var(--ink);
+  background: var(--paper);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  inline-size: min(34rem, 100% - 1.5rem);
+  max-inline-size: 100%;
+  max-block-size: calc(100dvh - 2rem);
+  overscroll-behavior: contain;
+}
+.finix-dialog::backdrop { background: color-mix(in srgb, var(--color-slate-950) 40%, transparent); }
+.finix-dialog form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  padding: clamp(1rem, 2.5cqi, 2rem);
+}
+
+.finix-dialog-title, .finix-buttons, .finix-pair {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.finix-dialog-title { justify-content: space-between; flex-wrap: nowrap; }
+.finix-dialog-title h2 {
+  font-weight: 700;
+  font-size: 1.375rem;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+
+.finix-pair > label { flex: 1 1 8rem; min-inline-size: 0; }
+.finix-buttons { justify-content: end; }
+.finix-field, .finix-choices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.375rem;
+  font: 600 0.875rem/1.4 var(--component-relay-font-family);
+}
+
+.finix-field :is(input, select) {
+  inline-size: 100%;
+  min-inline-size: 0;
+  border-radius: 0.5rem;
+  border: 1px solid var(--component-relay-track);
+  background: var(--paper);
+  padding: 0.5rem;
+  min-block-size: 44px;
+  font-weight: 400;
+  font-size: 1rem;
+}
+.finix-dialog .finix-choices {
+  border: 0;
+  padding: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  font-size: 0.875rem;
+  min-inline-size: 0;
+}
+
+.finix-choices legend { padding: 0; font-weight: 600; }
+.finix-dialog .finix-member {
+  padding: 0.5rem;
+  gap: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+.finix-member .finix-face { inline-size: 2.25rem; font-size: 0.875rem; }
+.finix-member svg:last-child { margin-inline-start: auto; }
+.finix-dialog [role=alert] { color: var(--alarm); }
+.finix-dialog [role=alert]:empty { display: none; }
+.finix-editor notectl-editor { --notectl-content-min-height: 9rem; }
+
+@media (max-height: 850px) {
+  @container relay (width >= 64rem) {
+    .finix-heading { padding-block: 1.25rem; }
+    .finix finix-map:not([data-vertical]) {
+      --ruler: 3rem;
+      padding-block: calc(var(--ruler) + 2rem) 2rem;
+    }
+    .finix-detail { padding-block: 1.25rem; }
+  }
+}
+
+@media (hover: hover) {
+  .finix button:not(.ct-relay-action, .ct-relay-node, .finix-team):hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  .finix-tools button:not(.finix-team):hover { background: var(--soft); color: var(--ink); }
+  .finix-team:hover .finix-face { border-color: var(--accent); }
+  .finix-add:hover, .finix-member:hover { color: var(--accent); }
+}
+
+@media (pointer: coarse) {
+  .finix .finix-step, .finix .finix-links button, .finix-choices label { min-block-size: 44px; }
+}
+
+@media (forced-colors: active) {
+  .finix-period[aria-current] span { border: 1px solid; }
+  .finix-progress-track, .finix-face { border: 1px solid; }
+  .finix-progress-track span { background: Highlight; forced-color-adjust: none; }
+  .finix-bar button:focus-visible { outline-color: Highlight; }
+}
+
+@container relay (width < 89rem) {
+  .finix .finix-late svg { display: none; }
+}
+
+@container relay (width < 80rem) {
+  .finix finix-map { --pad: 1.5rem; }
+  .finix .ct-relay-node { padding: 0.875rem; }
+  .finix .ct-relay-node__foot { gap: 0.25rem; }
+  .finix .finix-late { font-size: 0.75rem; }
+  .finix-detail { grid-template-columns: 1fr 1.2fr 1fr 1fr; }
+}
+
+@container relay (width < 70rem) {
+  .finix .ct-relay-node { padding: 0.75rem; }
+  .finix-detail { grid-template-columns: 1fr 1fr; }
+  .finix-detail > div:nth-child(odd) { padding-inline-start: 0; border: 0; }
+  .finix-board { gap: 1rem; padding: 1rem; }
+}
+
+/* Transpose the map inside a narrow panel. The hidden timeline moves onto
+   the stops. The list layout below also spells out each connection. */
+@container relay (width < 64rem) {
+  .finix .finix-return { display: inline-flex; color: var(--accent); }
+  .finix-info { display: flex; flex-direction: column; align-items: start; }
+  .finix-board { grid-template-columns: 1fr 1fr; }
+  .finix-team .finix-face { inline-size: 2rem; }
+  .finix-actions { gap: 0.5rem; }
+  .finix finix-map { --vertical: 1; }
+}
+
+.finix finix-map[data-long] { --vertical: 1; }
+
+.finix finix-map[data-vertical] {
+  grid-template-columns: repeat(var(--lanes), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--layers), auto);
+  gap: 3rem 1rem;
+  padding: 1.5rem;
+}
+
+finix-map[data-vertical] .finix-timeline { display: none; }
+.finix finix-map[data-vertical] .ct-relay-node {
+  grid-column: var(--lane) / span 2;
+  grid-row: var(--layer);
+  max-inline-size: 19rem;
+  padding: 0.875rem 1.125rem;
+  margin: 0;
+}
+
+.finix finix-map[data-vertical] .finix-context {
+  position: static;
+  inline-size: auto;
+  block-size: auto;
+  clip-path: none;
+  white-space: normal;
+  font-size: 0.8125rem;
+}
+.finix finix-map[data-vertical]:not([data-wide]) .finix-context span {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+
+@container relay (width < 50rem) {
+  .finix-studio { display: none; }
+  .finix-heading { padding-block: 1.25rem; }
+}
+
+@container relay (width < 44rem) {
+  .finix-bar { grid-template-columns: 1fr auto; gap: 0; padding-block-start: 0.25rem; }
+  .finix-views { position: static; grid-row: 2; grid-column: 1 / -1; min-block-size: 3rem; }
+  .finix-tools .finix-team { margin-inline-end: 0.25rem; }
+  .finix-team::after { margin-inline-start: 0.5rem; }
+  .finix-team .finix-face { inline-size: 1.75rem; }
+}
+
+@container relay (width < 36rem) {
+  .finix-heading { gap: 0.875rem; }
+  .finix-progress { font-size: 0.8125rem; gap: 0.5rem; }
+  .finix-progress-track { inline-size: 4rem; }
+  .finix-actions { inline-size: 100%; }
+  .finix-actions .ct-relay-action { flex: 1; padding-inline: 0.75rem; }
+  .finix-board, .finix-detail { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .finix-detail > div + div { border: 0; padding-inline: 0; }
+  .finix-info button { margin: 0; }
+  .finix-info { align-items: start; }
+  .finix-detail .finix-return { justify-self: start; }
+  .finix finix-map[data-vertical] {
+    padding: 1.25rem 0.75rem;
+    gap: 2rem 0.75rem;
+  }
+
+  .finix finix-map[data-vertical] .ct-relay-node {
+    min-block-size: 6.5rem;
+    padding: 0.625rem 0.6875rem;
+    gap: 0.25rem;
+  }
+  finix-map .ct-relay-node__head,
+  finix-map .ct-relay-status, finix-map .ct-relay-node__foot,
+  .finix finix-map[data-vertical] .finix-context { font-size: 0.75rem; }
+  .finix .ct-relay-flag { inline-size: 1rem; }
+  .finix finix-map .ct-relay-node__foot { margin-block-start: 0; }
+  finix-map .finix-face { inline-size: 1.25rem; }
+  finix-map .finix-count svg { display: none; }
+}
+
+.finix finix-map[data-wide][data-vertical] .ct-relay-node {
+  grid-column: 1 / -1;
+  grid-row: auto;
+  max-inline-size: none;
+}
+
+.finix finix-map[data-wide][data-vertical] .ct-relay-routes,
+.finix finix-map[data-wide][data-vertical] .ct-relay-node::after,
+.finix finix-map[data-wide][data-vertical] .ct-relay-node::before {
+  display: none;
+}
+
+@container relay (width < 23rem) {
+  .finix main, .finix-bar { padding-inline: 0.75rem; }
+  .finix-progress-track { display: none; }
+  .finix-actions .ct-relay-action { padding-inline: 0.5rem; }
+  .finix finix-map[data-vertical] { padding-inline: 0.625rem; column-gap: 0.625rem; }
+  .finix finix-map[data-vertical] .ct-relay-node { padding-inline: 0.5625rem; }
+  .finix finix-map .ct-relay-node__title { font-size: 0.9375rem; }
+  .finix finix-map .finix-person, .finix finix-map .ct-relay-node__head { gap: 0.25rem; }
+}

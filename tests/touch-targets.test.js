@@ -27,6 +27,10 @@ describe('coarse-pointer target contract', () => {
   beforeEach(async () => {
     document.body.innerHTML = `
       <main id="fixture">
+        <div class="ct-relay">
+          <button class="ct-relay-node" type="button" aria-pressed="false">Plan</button>
+          <button class="ct-relay-action ct-relay-action--icon" type="button" aria-label="Add">+</button>
+        </div>
         <section class="ct-aperture">
           <button class="ct-aperture-action" type="button">Explore <span class="ct-aperture-action__icon" aria-hidden="true">↗</span></button>
           <fieldset class="ct-aperture-choices">
@@ -105,6 +109,8 @@ describe('coarse-pointer target contract', () => {
       '.ct-button--sm',
       '.ct-pagination__link',
       '.ct-chip--interactive',
+      '.ct-relay-node',
+      '.ct-relay-action',
       '.ct-aperture-action',
       '.ct-aperture-choice',
       '.ct-aperture-disclosure summary',

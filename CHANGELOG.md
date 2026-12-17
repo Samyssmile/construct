@@ -7,7 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Relay Grammar supplies opt-in dependency paths, milestones, node states and actions in
+  the bundle and standalone `components/relay.css`. The [Finix specimen](docs/relay.md)
+  pairs the graph with text relationships and a board. Fourteen additional contrast
+  pairs protect Relay in built-in and custom themes.
+- Storybook's theme menu now includes High Contrast Dark.
+
 ### Security
+
+- Updated Storybook, Vitest and their development dependencies to pass the audit gate.
 
 - Development toolchain updated for two new advisories that failed the CI audit gate: Vitest
   4.1.11 (`@vitest/mocker` path traversal, GHSA-82fw-gwwq-j7x9) and `source-map-js` 1.2.2

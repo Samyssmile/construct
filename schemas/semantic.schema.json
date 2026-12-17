@@ -21,10 +21,30 @@
         "focus",
         "avatarSeed",
         "chartSeries",
-        "aperture"
+        "aperture",
+        "relay"
       ],
       "additionalProperties": false,
       "properties": {
+        "relay": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["canvas", "surface", "ink", "muted", "border", "track", "accent", "onAccent", "signal", "onSignal", "stop", "complete"],
+          "properties": {
+            "canvas": { "$ref": "#/$defs/token" },
+            "surface": { "$ref": "#/$defs/token" },
+            "ink": { "$ref": "#/$defs/token" },
+            "muted": { "$ref": "#/$defs/token" },
+            "border": { "$ref": "#/$defs/token" },
+            "track": { "$ref": "#/$defs/token" },
+            "accent": { "$ref": "#/$defs/token" },
+            "onAccent": { "$ref": "#/$defs/token" },
+            "signal": { "$ref": "#/$defs/token" },
+            "onSignal": { "$ref": "#/$defs/token" },
+            "stop": { "$ref": "#/$defs/token" },
+            "complete": { "$ref": "#/$defs/token" }
+          }
+        },
         "aperture": {
           "type": "object",
           "additionalProperties": false,
@@ -139,8 +159,9 @@
         "family": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["heading", "body", "code", "aperture"],
+          "required": ["heading", "body", "code", "aperture", "relay"],
           "properties": {
+            "relay": { "$ref": "#/$defs/token" },
             "aperture": { "$ref": "#/$defs/token" },
             "heading": { "$ref": "#/$defs/token" },
             "body": { "$ref": "#/$defs/token" },

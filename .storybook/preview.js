@@ -83,7 +83,8 @@ export const decorators = [
     themes: {
       Light: 'light',
       Dark: 'dark',
-      'High Contrast': 'high-contrast'
+      'High Contrast': 'high-contrast',
+      'High Contrast Dark': 'high-contrast-dark'
     },
     defaultTheme: 'Light',
     attributeName: 'data-theme'

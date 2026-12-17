@@ -11,6 +11,9 @@
 /* Aperture — opt-in split-oval signature vocabulary */
 @import './aperture.css';
 
+/* Relay — branching paths and actionable stops */
+@import './relay.css';
+
 /* Components */
 @import './button.css';
 @import './field.css';
